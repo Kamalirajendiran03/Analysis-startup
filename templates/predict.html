@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prediction Tool</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  {% include 'navbar.html' %}
+  <nav class="navbar">
+  <a href="/">Home</a>
+  <a href="/eda">EDA</a>
+  <a href="/model">Model</a>
+  <a href="/predict">Predict</a>
+  <a href="/dashboard">Dashboard</a>
+</nav>
+
+  <h2>Predict Investment Success</h2>
+  
+  <form method="post" action="/predict" class="form-container">
+    <label>Feature 1: <input type="number" step="any" name="feature1"></label>
+    <label>Feature 2: <input type="number" step="any" name="feature2"></label>
+    <button type="submit">Predict</button>
+  </form>
+  
+  {% if result %}
+  <div class="result-box">
+    <h3>Prediction Result: {{ result }}</h3>
+  </div>
+  {% endif %}
+</body>
+</html>
